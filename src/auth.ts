@@ -26,7 +26,7 @@ declare global {
 export function setupAuth(basePath: string, publicUrl: string) {
   const router = express.Router();
   const redirectUri = `${publicUrl}auth/callback`;
-  const cookieOptions = { path: basePath, httpOnly: true, secure: true, sameSite: "lax" as const };
+  const cookieOptions = { path: basePath || "/", httpOnly: true, secure: true, sameSite: "lax" as const };
   const missing = [
     !CLIENT_ID && "HCA_CLIENT_ID",
     !CLIENT_SECRET && "HCA_CLIENT_SECRET",
