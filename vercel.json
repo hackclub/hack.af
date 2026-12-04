@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "bun",
+  "bunVersion": "1.x",
+  "functions": {
+    "src/server.ts": {
+      "includeFiles": "node_modules/@vercel/global-config-fs/**"
+    }
+  }
+}

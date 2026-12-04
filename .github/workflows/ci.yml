@@ -14,3 +14,4 @@ jobs:
       - run: bun run tsc --noEmit
       - run: bun oxfmt --check
       - run: bun lint
+      - run: bun test

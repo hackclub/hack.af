@@ -1,0 +1,35 @@
+{
+  "display_information": {
+    "name": "hack.af",
+    "description": "Hack Club's link shortener"
+  },
+  "features": {
+    "bot_user": {
+      "display_name": "hack.af",
+      "always_online": true
+    },
+    "slash_commands": [
+      {
+        "command": "/hack.af",
+        "url": "https://hack-af.hackclub.dev/api/slack/events",
+        "description": "Manage hack.af links",
+        "usage_hint": "help",
+        "should_escape": false
+      }
+    ]
+  },
+  "oauth_config": {
+    "scopes": {
+      "bot": ["commands", "chat:write", "files:write", "im:write"]
+    }
+  },
+  "settings": {
+    "interactivity": {
+      "is_enabled": true,
+      "request_url": "https://hack-af.hackclub.dev/api/slack/events"
+    },
+    "org_deploy_enabled": false,
+    "socket_mode_enabled": false,
+    "token_rotation_enabled": false
+  }
+}
