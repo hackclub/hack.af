@@ -46,9 +46,7 @@ export async function writeLinks(operations: Operation[]) {
   if (!id || !token)
     throw new Error("GLOBAL_CONFIG and VERCEL_API_TOKEN must be set to edit links");
 
-  const teamId = process.env.VERCEL_TEAM_ID;
-  const query = teamId ? `?teamId=${encodeURIComponent(teamId)}` : "";
-  const res = await fetch(`https://api.vercel.com/v1/global-config/${id}/items${query}`, {
+  const res = await fetch(`https://api.vercel.com/v1/global-config/${id}/items`, {
     method: "PATCH",
     headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
     body: JSON.stringify({ items: operations }),

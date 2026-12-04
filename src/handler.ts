@@ -2,10 +2,7 @@ import { waitUntil } from "@vercel/functions";
 import { isbot } from "isbot";
 import path from "node:path";
 import querystring from "node:querystring";
-import { recordClick } from "./blob.ts";
 import { getLink, type Link } from "./links.ts";
-import { incrementMetric, timingMetric } from "./metrics.ts";
-import { slackHandler } from "./slack.ts";
 
 const NOT_FOUND = "https://hackclub.com/404";
 const PUBLIC_DIR = path.join(import.meta.dir, "..", "public");
@@ -29,20 +26,13 @@ const routes: [RegExp, (match: string) => string | Response | Promise<string | R
 ];
 
 export async function handleRequest(req: Request): Promise<Response> {
-  const start = performance.now();
-  const res = await route(req);
-  const key = `http.response.${req.method}-${res.status}`;
-  timingMetric(key, performance.now() - start);
-  incrementMetric(key, 1);
-  return res;
-}
-
-async function route(req: Request): Promise<Response> {
   const url = new URL(req.url);
   const pathname = url.pathname;
 
   if (pathname === "/api/slack/events") {
-    return req.method === "POST" ? slackHandler(req) : new Response(null, { status: 405 });
+    if (req.method !== "POST") return new Response(null, { status: 405 });
+    const { slackHandler } = await import("./slack.ts");
+    return slackHandler(req);
   }
   if (req.method !== "GET" && req.method !== "HEAD") return new Response(null, { status: 404 });
 
@@ -95,14 +85,14 @@ async function shortLink(req: Request, url: URL) {
   }
 
   if (!link) {
-    incrementMetric("lookup.miss", 1);
     if (slug.startsWith("cf-"))
       return redirect("https://campfire.hackclub.com/" + slug.substring(3));
     if (slug.startsWith("hv-")) return redirect("https://haven.hackclub.com/" + slug.substring(3));
     return redirect(NOT_FOUND);
   }
-  incrementMetric("lookup.hit", 1);
-  waitUntil(logClick(req, slug).catch((error) => console.error("Error logging click:", error)));
+  if (Bun.env.VERCEL_ENV === "production") {
+    waitUntil(logClick(req, slug).catch((error) => console.error("Error logging click:", error)));
+  }
 
   try {
     let fullUrl = decodeURIComponent(link.d);
@@ -144,17 +134,15 @@ function combineQueries(q1: Record<string, unknown>, q2: Record<string, unknown>
 }
 
 async function logClick(req: Request, slug: string) {
-  if (Bun.env.LOGGING === "off") return;
-
   const ua = req.headers.get("user-agent") ?? "";
-  const bot = isbot(ua) || BOT_UAS.includes(ua);
-  if (Bun.env.BOT_LOGGING === "off" && bot) return;
+  if (isbot(ua) || BOT_UAS.includes(ua)) return;
 
+  const { recordClick } = await import("./blob.ts");
   await recordClick(slug, {
     timestamp: new Date().toISOString(),
     ip: req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "Undefined",
     url: req.url,
     user_agent: ua,
-    bot,
+    bot: false,
   });
 }

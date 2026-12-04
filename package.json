@@ -16,21 +16,20 @@
     "lint": "oxlint"
   },
   "dependencies": {
-    "@slack/bolt": "^4.7.3",
-    "@slack/types": "^3.2.0",
+    "@slack/bolt": "^5.2.0",
+    "@slack/types": "^3.3.1",
     "@vercel/blob": "^2.9.0",
     "@vercel/functions": "^3.12.1",
     "@vercel/global-config": "^1.5.1",
     "@vercel/slack-bolt": "^1.7.8",
-    "hot-shots": "^17.1.1",
-    "isbot": "^5.2.2"
+    "isbot": "^5.2.5"
   },
   "devDependencies": {
-    "@types/bun": "^1.4.4",
-    "oxfmt": "^0.75.0",
-    "oxlint": "^1.90.0"
+    "@types/bun": "^1.4.5",
+    "oxfmt": "^0.81.0",
+    "oxlint": "^1.96.0"
   },
   "peerDependencies": {
-    "typescript": "^5.9.3"
+    "typescript": "^7.0.2"
   }
 }

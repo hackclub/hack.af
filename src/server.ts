@@ -5,4 +5,4 @@ const server = Bun.serve({
   fetch: handleRequest,
 });
 
-console.log("hack.af is up and running on port", server.port);
+if (!Bun.env.VERCEL) console.log("hack.af is up and running on port", server.port);

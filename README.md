@@ -10,7 +10,7 @@ hack.af runs as a Vercel Function on the Bun runtime (`src/server.ts`), deployed
 
 - Links live in the `hack-af-links` Global Config store, keyed by `l_` + the base64url-encoded slug, with values shaped like `{ "d": destination, "n": notes }`. Reads use the `GLOBAL_CONFIG` connection string. Writes (from the Slack bot) go through the Vercel API with `VERCEL_API_TOKEN`.
 - Click logs, slug history and the archive of the old Postgres database live in the private `hack-af` Blob store, authenticated with OIDC.
-  - `clicks/<key>/...` has one blob per click
+  - `clicks/<key>/...` has one blob per click, logged only in production and skipping bots
   - `history/<key>/...` has one blob per slug change
   - `archive/` has click logs and click counts imported from Postgres
   - `backup/` has the full `pg_dump` of the old database

@@ -14,7 +14,6 @@ import {
   type HistoryEntry,
 } from "./blob.ts";
 import { deleteLink, getAllLinks, getLink, isValidSlug, setLink } from "./links.ts";
-import { incrementMetric } from "./metrics.ts";
 import isStaffMember from "./StaffMembers.ts";
 
 type SlackResult = { text?: string; blocks?: KnownBlock[]; response_type?: string };
@@ -296,8 +295,6 @@ async function runCommand(
   }
 
   try {
-    incrementMetric(`botcommands.${args[0]}.attempt`, 1);
-
     const result = acceptsVariableArguments
       ? await commandEntry.run(...args.slice(1))
       : await commandEntry.run(...args.slice(1, commandEntry.arguments[0]! + 1));
@@ -308,10 +305,7 @@ async function runCommand(
       elements: [{ type: "mrkdwn", text: `\`${originalCommand}\`` }],
     });
     await respond({ ...result, blocks, response_type: "ephemeral" });
-
-    incrementMetric(`botcommands.${args[0]}.success`, 1);
   } catch (error: unknown) {
-    incrementMetric(`botcommands.${args[0]}.error`, 1);
     console.error(error);
     await respond({
       text: `There was an error processing your request: ${error instanceof Error ? error.message : "Unknown error"}. \`${originalCommand}\``,
