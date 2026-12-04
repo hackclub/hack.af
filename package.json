@@ -22,7 +22,7 @@
     "@vercel/functions": "^3.12.1",
     "@vercel/global-config": "^1.5.1",
     "@vercel/slack-bolt": "^1.7.8",
-    "hot-shots": "^17.1.1",
+    "hot-shots": "^18.0.2",
     "isbot": "^5.2.2"
   },
   "devDependencies": {
