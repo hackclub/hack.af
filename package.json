@@ -17,7 +17,7 @@
   },
   "dependencies": {
     "@slack/bolt": "^5.2.0",
-    "@slack/types": "^3.3.1",
+    "@slack/types": "^3.4.0",
     "@vercel/blob": "^2.9.0",
     "@vercel/functions": "^3.12.1",
     "@vercel/global-config": "^1.5.1",
